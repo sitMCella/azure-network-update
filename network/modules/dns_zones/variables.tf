@@ -1,0 +1,52 @@
+variable "resource_group_name" {
+  type        = string
+  description = "(Required) The name of the Resource Group."
+}
+
+variable "location" {
+  type        = string
+  description = "(Required) The location of the Azure resources (e.g. westeurope)."
+}
+
+variable "location_abbreviation" {
+  type        = string
+  description = "(Required) The location abbreviation (e.g. weu)."
+}
+
+variable "workload_name" {
+  type        = string
+  description = "(Required) The name of the workload."
+}
+
+variable "environment" {
+  type        = string
+  description = "(Required) The environment name (e.g. test)."
+}
+
+variable "public_dns_zone_names" {
+  type        = list(string)
+  description = "(Optional) The names of the public DNS Zones (e.g. [\"contoso.com\"])."
+  default     = []
+}
+
+variable "private_dns_zone_names" {
+  type        = list(string)
+  description = "(Optional) The names of the Private DNS Zones (e.g. [\"contoso.com\"])."
+  default     = []
+}
+
+variable "vnet_id" {
+  type        = string
+  description = "(Required) The Resource ID of the Virtual Network linked to the Private DNS Zones."
+}
+
+variable "log_analytics_workspace_id" {
+  type        = string
+  description = "(Required) The Resource ID of the Log Analytics Workspace receiving the diagnostic logs and metrics."
+}
+
+variable "tags" {
+  type        = map(string)
+  description = "(Optional) The Tags for the Azure resources."
+  default     = {}
+}
